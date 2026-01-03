@@ -17,7 +17,7 @@ import argparse
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import Gtk, Adw, Gio, GObject
+from gi.repository import Gtk, Adw, Gio, GObject, GLib
 from .core.project_manager import ProjectManager
 from .core.settings_manager import SettingsManager
 
@@ -602,6 +602,8 @@ def main(version: str = "0.1.0") -> int:
     log_level = logging.DEBUG if args.debug else logging.ERROR
     logging.basicConfig(level=log_level, format="%(levelname)s:%(name)s: %(message)s")
     logging.debug("Debug mode enabled.")
+
+    GLib.set_prgname("com.github.mclellac.AdvEngine")
 
     app = AdvEngine(
         application_id="com.github.mclellac.AdvEngine",
